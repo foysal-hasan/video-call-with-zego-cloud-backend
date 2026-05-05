@@ -9,7 +9,22 @@
 * 🟢 You can import this file directly.
 */
 
+export const CallType = {
+  AUDIO: 'AUDIO',
+  VIDEO: 'VIDEO'
+} as const
+
+export type CallType = (typeof CallType)[keyof typeof CallType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const CallStatus = {
+  RINGING: 'RINGING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  ENDED: 'ENDED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED',
+  MISSED: 'MISSED',
+  FAILED: 'FAILED'
+} as const
+
+export type CallStatus = (typeof CallStatus)[keyof typeof CallStatus]

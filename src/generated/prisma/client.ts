@@ -46,3 +46,8 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model CallLog
+ * 
+ */
+export type CallLog = Prisma.CallLogModel

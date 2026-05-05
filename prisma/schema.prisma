@@ -16,3 +16,45 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+
+enum CallType {
+  AUDIO
+  VIDEO
+}
+
+enum CallStatus {
+  RINGING
+  IN_PROGRESS
+  ENDED
+  DECLINED
+  CANCELLED
+  MISSED
+  FAILED
+}
+
+model CallLog {
+  id              String     @id @default(cuid())
+
+  zegoRoomId      String     @unique
+
+  callerId        String
+  calleeId        String
+
+  callType        CallType
+  status          CallStatus @default(RINGING)
+
+  startedAt       DateTime   @default(now())
+  answeredAt      DateTime?
+  endedAt         DateTime?
+  durationSeconds Int        @default(0)
+
+  endedById       String?
+
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([callerId, startedAt])
+  @@index([calleeId, startedAt])
+  @@index([status])
+}
