@@ -11,7 +11,7 @@ export const createCallLog = asyncHandler(async (req: AuthenticatedRequest, res:
     const userId = getUserIdFromRequest(req);
       const payload = createCallLogBodySchema.parse(req.body);
 
-    const callLog = await callLogService.createCallLog(userId, {
+    const callLog = await callLogService.createCallLog(userId as string, {
         calleeId: payload.calleeId,
         zegoRoomId: payload.zegoRoomId,
         callType: payload.callType,
@@ -32,7 +32,7 @@ export const updateCallStatus = asyncHandler(async (req: AuthenticatedRequest, r
     const { id } = req.params;
     const payload = updateCallStatusBodySchema.parse(req.body);
 
-    const callLog = await callLogService.updateCallStatus(userId, id as string, {
+    const callLog = await callLogService.updateCallStatus(userId as string, id as string, {
         status: payload.status,
     });
 
@@ -47,8 +47,10 @@ export const updateCallStatus = asyncHandler(async (req: AuthenticatedRequest, r
 export const getMyCallLogs = asyncHandler(async (req: AuthenticatedRequest, res: Response) => {
 
     const userId = getUserIdFromRequest(req);
-    const logs = await callLogService.getMyCallLogs(userId);
+    
+    const logs = await callLogService.getMyCallLogs(userId as string);
 
+   
     res.status(200).json({
         success: true,
         message: "Call logs fetched successfully.",
