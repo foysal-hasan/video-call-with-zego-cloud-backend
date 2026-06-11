@@ -15,6 +15,10 @@ model User {
   avatar    String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  // relations
+  callerLogs CallLog[] @relation("Caller")
+  calleeLogs CallLog[] @relation("Callee")
 }
 
 
@@ -53,6 +57,10 @@ model CallLog {
 
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
+
+  // relations
+  caller          User       @relation("Caller", fields: [callerId], references: [id])
+  callee          User       @relation("Callee", fields: [calleeId], references: [id])
 
   @@index([callerId, startedAt])
   @@index([calleeId, startedAt])

@@ -85,10 +85,13 @@ class CallLogService {
       throw new ApiError(401, "Unauthorized user.");
     }
 
+    console.log(`Updating call log ${callLogId} to status ${payload.status} by user ${userId}`); // degug log
+
     const callLog = await prisma.callLog.findUnique({
       where: {
         id: callLogId,
       },
+    
     });
 
     if (!callLog) {
@@ -170,6 +173,20 @@ class CallLogService {
       },
       orderBy: {
         startedAt: "desc",
+      },
+        include: {
+        caller: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        callee: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
       },
       take: 50,
     });

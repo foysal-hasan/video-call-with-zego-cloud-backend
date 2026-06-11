@@ -280,6 +280,8 @@ export type CallLogWhereInput = {
   endedById?: Prisma.StringNullableFilter<"CallLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
+  caller?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  callee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type CallLogOrderByWithRelationInput = {
@@ -296,6 +298,8 @@ export type CallLogOrderByWithRelationInput = {
   endedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  caller?: Prisma.UserOrderByWithRelationInput
+  callee?: Prisma.UserOrderByWithRelationInput
 }
 
 export type CallLogWhereUniqueInput = Prisma.AtLeast<{
@@ -315,6 +319,8 @@ export type CallLogWhereUniqueInput = Prisma.AtLeast<{
   endedById?: Prisma.StringNullableFilter<"CallLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
+  caller?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  callee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "zegoRoomId">
 
 export type CallLogOrderByWithAggregationInput = {
@@ -360,8 +366,6 @@ export type CallLogScalarWhereWithAggregatesInput = {
 export type CallLogCreateInput = {
   id?: string
   zegoRoomId: string
-  callerId: string
-  calleeId: string
   callType: $Enums.CallType
   status?: $Enums.CallStatus
   startedAt?: Date | string
@@ -371,6 +375,8 @@ export type CallLogCreateInput = {
   endedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  caller: Prisma.UserCreateNestedOneWithoutCallerLogsInput
+  callee: Prisma.UserCreateNestedOneWithoutCalleeLogsInput
 }
 
 export type CallLogUncheckedCreateInput = {
@@ -392,8 +398,6 @@ export type CallLogUncheckedCreateInput = {
 export type CallLogUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
-  callerId?: Prisma.StringFieldUpdateOperationsInput | string
-  calleeId?: Prisma.StringFieldUpdateOperationsInput | string
   callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
   status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -403,6 +407,8 @@ export type CallLogUpdateInput = {
   endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  caller?: Prisma.UserUpdateOneRequiredWithoutCallerLogsNestedInput
+  callee?: Prisma.UserUpdateOneRequiredWithoutCalleeLogsNestedInput
 }
 
 export type CallLogUncheckedUpdateInput = {
@@ -440,8 +446,6 @@ export type CallLogCreateManyInput = {
 export type CallLogUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
-  callerId?: Prisma.StringFieldUpdateOperationsInput | string
-  calleeId?: Prisma.StringFieldUpdateOperationsInput | string
   callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
   status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -467,6 +471,16 @@ export type CallLogUncheckedUpdateManyInput = {
   endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CallLogListRelationFilter = {
+  every?: Prisma.CallLogWhereInput
+  some?: Prisma.CallLogWhereInput
+  none?: Prisma.CallLogWhereInput
+}
+
+export type CallLogOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type CallLogCountOrderByAggregateInput = {
@@ -525,6 +539,90 @@ export type CallLogSumOrderByAggregateInput = {
   durationSeconds?: Prisma.SortOrder
 }
 
+export type CallLogCreateNestedManyWithoutCallerInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCallerInput, Prisma.CallLogUncheckedCreateWithoutCallerInput> | Prisma.CallLogCreateWithoutCallerInput[] | Prisma.CallLogUncheckedCreateWithoutCallerInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCallerInput | Prisma.CallLogCreateOrConnectWithoutCallerInput[]
+  createMany?: Prisma.CallLogCreateManyCallerInputEnvelope
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+}
+
+export type CallLogCreateNestedManyWithoutCalleeInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCalleeInput, Prisma.CallLogUncheckedCreateWithoutCalleeInput> | Prisma.CallLogCreateWithoutCalleeInput[] | Prisma.CallLogUncheckedCreateWithoutCalleeInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCalleeInput | Prisma.CallLogCreateOrConnectWithoutCalleeInput[]
+  createMany?: Prisma.CallLogCreateManyCalleeInputEnvelope
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+}
+
+export type CallLogUncheckedCreateNestedManyWithoutCallerInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCallerInput, Prisma.CallLogUncheckedCreateWithoutCallerInput> | Prisma.CallLogCreateWithoutCallerInput[] | Prisma.CallLogUncheckedCreateWithoutCallerInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCallerInput | Prisma.CallLogCreateOrConnectWithoutCallerInput[]
+  createMany?: Prisma.CallLogCreateManyCallerInputEnvelope
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+}
+
+export type CallLogUncheckedCreateNestedManyWithoutCalleeInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCalleeInput, Prisma.CallLogUncheckedCreateWithoutCalleeInput> | Prisma.CallLogCreateWithoutCalleeInput[] | Prisma.CallLogUncheckedCreateWithoutCalleeInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCalleeInput | Prisma.CallLogCreateOrConnectWithoutCalleeInput[]
+  createMany?: Prisma.CallLogCreateManyCalleeInputEnvelope
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+}
+
+export type CallLogUpdateManyWithoutCallerNestedInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCallerInput, Prisma.CallLogUncheckedCreateWithoutCallerInput> | Prisma.CallLogCreateWithoutCallerInput[] | Prisma.CallLogUncheckedCreateWithoutCallerInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCallerInput | Prisma.CallLogCreateOrConnectWithoutCallerInput[]
+  upsert?: Prisma.CallLogUpsertWithWhereUniqueWithoutCallerInput | Prisma.CallLogUpsertWithWhereUniqueWithoutCallerInput[]
+  createMany?: Prisma.CallLogCreateManyCallerInputEnvelope
+  set?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  disconnect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  delete?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  update?: Prisma.CallLogUpdateWithWhereUniqueWithoutCallerInput | Prisma.CallLogUpdateWithWhereUniqueWithoutCallerInput[]
+  updateMany?: Prisma.CallLogUpdateManyWithWhereWithoutCallerInput | Prisma.CallLogUpdateManyWithWhereWithoutCallerInput[]
+  deleteMany?: Prisma.CallLogScalarWhereInput | Prisma.CallLogScalarWhereInput[]
+}
+
+export type CallLogUpdateManyWithoutCalleeNestedInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCalleeInput, Prisma.CallLogUncheckedCreateWithoutCalleeInput> | Prisma.CallLogCreateWithoutCalleeInput[] | Prisma.CallLogUncheckedCreateWithoutCalleeInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCalleeInput | Prisma.CallLogCreateOrConnectWithoutCalleeInput[]
+  upsert?: Prisma.CallLogUpsertWithWhereUniqueWithoutCalleeInput | Prisma.CallLogUpsertWithWhereUniqueWithoutCalleeInput[]
+  createMany?: Prisma.CallLogCreateManyCalleeInputEnvelope
+  set?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  disconnect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  delete?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  update?: Prisma.CallLogUpdateWithWhereUniqueWithoutCalleeInput | Prisma.CallLogUpdateWithWhereUniqueWithoutCalleeInput[]
+  updateMany?: Prisma.CallLogUpdateManyWithWhereWithoutCalleeInput | Prisma.CallLogUpdateManyWithWhereWithoutCalleeInput[]
+  deleteMany?: Prisma.CallLogScalarWhereInput | Prisma.CallLogScalarWhereInput[]
+}
+
+export type CallLogUncheckedUpdateManyWithoutCallerNestedInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCallerInput, Prisma.CallLogUncheckedCreateWithoutCallerInput> | Prisma.CallLogCreateWithoutCallerInput[] | Prisma.CallLogUncheckedCreateWithoutCallerInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCallerInput | Prisma.CallLogCreateOrConnectWithoutCallerInput[]
+  upsert?: Prisma.CallLogUpsertWithWhereUniqueWithoutCallerInput | Prisma.CallLogUpsertWithWhereUniqueWithoutCallerInput[]
+  createMany?: Prisma.CallLogCreateManyCallerInputEnvelope
+  set?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  disconnect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  delete?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  update?: Prisma.CallLogUpdateWithWhereUniqueWithoutCallerInput | Prisma.CallLogUpdateWithWhereUniqueWithoutCallerInput[]
+  updateMany?: Prisma.CallLogUpdateManyWithWhereWithoutCallerInput | Prisma.CallLogUpdateManyWithWhereWithoutCallerInput[]
+  deleteMany?: Prisma.CallLogScalarWhereInput | Prisma.CallLogScalarWhereInput[]
+}
+
+export type CallLogUncheckedUpdateManyWithoutCalleeNestedInput = {
+  create?: Prisma.XOR<Prisma.CallLogCreateWithoutCalleeInput, Prisma.CallLogUncheckedCreateWithoutCalleeInput> | Prisma.CallLogCreateWithoutCalleeInput[] | Prisma.CallLogUncheckedCreateWithoutCalleeInput[]
+  connectOrCreate?: Prisma.CallLogCreateOrConnectWithoutCalleeInput | Prisma.CallLogCreateOrConnectWithoutCalleeInput[]
+  upsert?: Prisma.CallLogUpsertWithWhereUniqueWithoutCalleeInput | Prisma.CallLogUpsertWithWhereUniqueWithoutCalleeInput[]
+  createMany?: Prisma.CallLogCreateManyCalleeInputEnvelope
+  set?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  disconnect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  delete?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  connect?: Prisma.CallLogWhereUniqueInput | Prisma.CallLogWhereUniqueInput[]
+  update?: Prisma.CallLogUpdateWithWhereUniqueWithoutCalleeInput | Prisma.CallLogUpdateWithWhereUniqueWithoutCalleeInput[]
+  updateMany?: Prisma.CallLogUpdateManyWithWhereWithoutCalleeInput | Prisma.CallLogUpdateManyWithWhereWithoutCalleeInput[]
+  deleteMany?: Prisma.CallLogScalarWhereInput | Prisma.CallLogScalarWhereInput[]
+}
+
 export type EnumCallTypeFieldUpdateOperationsInput = {
   set?: $Enums.CallType
 }
@@ -545,6 +643,257 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type CallLogCreateWithoutCallerInput = {
+  id?: string
+  zegoRoomId: string
+  callType: $Enums.CallType
+  status?: $Enums.CallStatus
+  startedAt?: Date | string
+  answeredAt?: Date | string | null
+  endedAt?: Date | string | null
+  durationSeconds?: number
+  endedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  callee: Prisma.UserCreateNestedOneWithoutCalleeLogsInput
+}
+
+export type CallLogUncheckedCreateWithoutCallerInput = {
+  id?: string
+  zegoRoomId: string
+  calleeId: string
+  callType: $Enums.CallType
+  status?: $Enums.CallStatus
+  startedAt?: Date | string
+  answeredAt?: Date | string | null
+  endedAt?: Date | string | null
+  durationSeconds?: number
+  endedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CallLogCreateOrConnectWithoutCallerInput = {
+  where: Prisma.CallLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.CallLogCreateWithoutCallerInput, Prisma.CallLogUncheckedCreateWithoutCallerInput>
+}
+
+export type CallLogCreateManyCallerInputEnvelope = {
+  data: Prisma.CallLogCreateManyCallerInput | Prisma.CallLogCreateManyCallerInput[]
+  skipDuplicates?: boolean
+}
+
+export type CallLogCreateWithoutCalleeInput = {
+  id?: string
+  zegoRoomId: string
+  callType: $Enums.CallType
+  status?: $Enums.CallStatus
+  startedAt?: Date | string
+  answeredAt?: Date | string | null
+  endedAt?: Date | string | null
+  durationSeconds?: number
+  endedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  caller: Prisma.UserCreateNestedOneWithoutCallerLogsInput
+}
+
+export type CallLogUncheckedCreateWithoutCalleeInput = {
+  id?: string
+  zegoRoomId: string
+  callerId: string
+  callType: $Enums.CallType
+  status?: $Enums.CallStatus
+  startedAt?: Date | string
+  answeredAt?: Date | string | null
+  endedAt?: Date | string | null
+  durationSeconds?: number
+  endedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CallLogCreateOrConnectWithoutCalleeInput = {
+  where: Prisma.CallLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.CallLogCreateWithoutCalleeInput, Prisma.CallLogUncheckedCreateWithoutCalleeInput>
+}
+
+export type CallLogCreateManyCalleeInputEnvelope = {
+  data: Prisma.CallLogCreateManyCalleeInput | Prisma.CallLogCreateManyCalleeInput[]
+  skipDuplicates?: boolean
+}
+
+export type CallLogUpsertWithWhereUniqueWithoutCallerInput = {
+  where: Prisma.CallLogWhereUniqueInput
+  update: Prisma.XOR<Prisma.CallLogUpdateWithoutCallerInput, Prisma.CallLogUncheckedUpdateWithoutCallerInput>
+  create: Prisma.XOR<Prisma.CallLogCreateWithoutCallerInput, Prisma.CallLogUncheckedCreateWithoutCallerInput>
+}
+
+export type CallLogUpdateWithWhereUniqueWithoutCallerInput = {
+  where: Prisma.CallLogWhereUniqueInput
+  data: Prisma.XOR<Prisma.CallLogUpdateWithoutCallerInput, Prisma.CallLogUncheckedUpdateWithoutCallerInput>
+}
+
+export type CallLogUpdateManyWithWhereWithoutCallerInput = {
+  where: Prisma.CallLogScalarWhereInput
+  data: Prisma.XOR<Prisma.CallLogUpdateManyMutationInput, Prisma.CallLogUncheckedUpdateManyWithoutCallerInput>
+}
+
+export type CallLogScalarWhereInput = {
+  AND?: Prisma.CallLogScalarWhereInput | Prisma.CallLogScalarWhereInput[]
+  OR?: Prisma.CallLogScalarWhereInput[]
+  NOT?: Prisma.CallLogScalarWhereInput | Prisma.CallLogScalarWhereInput[]
+  id?: Prisma.StringFilter<"CallLog"> | string
+  zegoRoomId?: Prisma.StringFilter<"CallLog"> | string
+  callerId?: Prisma.StringFilter<"CallLog"> | string
+  calleeId?: Prisma.StringFilter<"CallLog"> | string
+  callType?: Prisma.EnumCallTypeFilter<"CallLog"> | $Enums.CallType
+  status?: Prisma.EnumCallStatusFilter<"CallLog"> | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
+  answeredAt?: Prisma.DateTimeNullableFilter<"CallLog"> | Date | string | null
+  endedAt?: Prisma.DateTimeNullableFilter<"CallLog"> | Date | string | null
+  durationSeconds?: Prisma.IntFilter<"CallLog"> | number
+  endedById?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
+}
+
+export type CallLogUpsertWithWhereUniqueWithoutCalleeInput = {
+  where: Prisma.CallLogWhereUniqueInput
+  update: Prisma.XOR<Prisma.CallLogUpdateWithoutCalleeInput, Prisma.CallLogUncheckedUpdateWithoutCalleeInput>
+  create: Prisma.XOR<Prisma.CallLogCreateWithoutCalleeInput, Prisma.CallLogUncheckedCreateWithoutCalleeInput>
+}
+
+export type CallLogUpdateWithWhereUniqueWithoutCalleeInput = {
+  where: Prisma.CallLogWhereUniqueInput
+  data: Prisma.XOR<Prisma.CallLogUpdateWithoutCalleeInput, Prisma.CallLogUncheckedUpdateWithoutCalleeInput>
+}
+
+export type CallLogUpdateManyWithWhereWithoutCalleeInput = {
+  where: Prisma.CallLogScalarWhereInput
+  data: Prisma.XOR<Prisma.CallLogUpdateManyMutationInput, Prisma.CallLogUncheckedUpdateManyWithoutCalleeInput>
+}
+
+export type CallLogCreateManyCallerInput = {
+  id?: string
+  zegoRoomId: string
+  calleeId: string
+  callType: $Enums.CallType
+  status?: $Enums.CallStatus
+  startedAt?: Date | string
+  answeredAt?: Date | string | null
+  endedAt?: Date | string | null
+  durationSeconds?: number
+  endedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CallLogCreateManyCalleeInput = {
+  id?: string
+  zegoRoomId: string
+  callerId: string
+  callType: $Enums.CallType
+  status?: $Enums.CallStatus
+  startedAt?: Date | string
+  answeredAt?: Date | string | null
+  endedAt?: Date | string | null
+  durationSeconds?: number
+  endedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CallLogUpdateWithoutCallerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
+  callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
+  status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  durationSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  callee?: Prisma.UserUpdateOneRequiredWithoutCalleeLogsNestedInput
+}
+
+export type CallLogUncheckedUpdateWithoutCallerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
+  calleeId?: Prisma.StringFieldUpdateOperationsInput | string
+  callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
+  status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  durationSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CallLogUncheckedUpdateManyWithoutCallerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
+  calleeId?: Prisma.StringFieldUpdateOperationsInput | string
+  callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
+  status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  durationSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CallLogUpdateWithoutCalleeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
+  callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
+  status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  durationSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  caller?: Prisma.UserUpdateOneRequiredWithoutCallerLogsNestedInput
+}
+
+export type CallLogUncheckedUpdateWithoutCalleeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
+  callerId?: Prisma.StringFieldUpdateOperationsInput | string
+  callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
+  status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  durationSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CallLogUncheckedUpdateManyWithoutCalleeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  zegoRoomId?: Prisma.StringFieldUpdateOperationsInput | string
+  callerId?: Prisma.StringFieldUpdateOperationsInput | string
+  callType?: Prisma.EnumCallTypeFieldUpdateOperationsInput | $Enums.CallType
+  status?: Prisma.EnumCallStatusFieldUpdateOperationsInput | $Enums.CallStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  durationSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  endedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type CallLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -561,6 +910,8 @@ export type CallLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   endedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  caller?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  callee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["callLog"]>
 
 export type CallLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -577,6 +928,8 @@ export type CallLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   endedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  caller?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  callee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["callLog"]>
 
 export type CallLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -593,6 +946,8 @@ export type CallLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   endedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  caller?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  callee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["callLog"]>
 
 export type CallLogSelectScalar = {
@@ -612,10 +967,25 @@ export type CallLogSelectScalar = {
 }
 
 export type CallLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "zegoRoomId" | "callerId" | "calleeId" | "callType" | "status" | "startedAt" | "answeredAt" | "endedAt" | "durationSeconds" | "endedById" | "createdAt" | "updatedAt", ExtArgs["result"]["callLog"]>
+export type CallLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  caller?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  callee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type CallLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  caller?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  callee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type CallLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  caller?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  callee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
 
 export type $CallLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CallLog"
-  objects: {}
+  objects: {
+    caller: Prisma.$UserPayload<ExtArgs>
+    callee: Prisma.$UserPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     zegoRoomId: string
@@ -1024,6 +1394,8 @@ readonly fields: CallLogFieldRefs;
  */
 export interface Prisma__CallLogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  caller<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  callee<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1083,6 +1455,10 @@ export type CallLogFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
+  /**
    * Filter, which CallLog to fetch.
    */
   where: Prisma.CallLogWhereUniqueInput
@@ -1101,6 +1477,10 @@ export type CallLogFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
+  /**
    * Filter, which CallLog to fetch.
    */
   where: Prisma.CallLogWhereUniqueInput
@@ -1118,6 +1498,10 @@ export type CallLogFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the CallLog
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
   /**
    * Filter, which CallLog to fetch.
    */
@@ -1167,6 +1551,10 @@ export type CallLogFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
+  /**
    * Filter, which CallLog to fetch.
    */
   where?: Prisma.CallLogWhereInput
@@ -1214,6 +1602,10 @@ export type CallLogFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the CallLog
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
   /**
    * Filter, which CallLogs to fetch.
    */
@@ -1263,6 +1655,10 @@ export type CallLogCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
+  /**
    * The data needed to create a CallLog.
    */
   data: Prisma.XOR<Prisma.CallLogCreateInput, Prisma.CallLogUncheckedCreateInput>
@@ -1296,6 +1692,10 @@ export type CallLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.CallLogCreateManyInput | Prisma.CallLogCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1310,6 +1710,10 @@ export type CallLogUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the CallLog
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
   /**
    * The data needed to update a CallLog.
    */
@@ -1362,6 +1766,10 @@ export type CallLogUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many CallLogs to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1376,6 +1784,10 @@ export type CallLogUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the CallLog
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
   /**
    * The filter to search for the CallLog to update in case it exists.
    */
@@ -1402,6 +1814,10 @@ export type CallLogDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the CallLog
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
   /**
    * Filter which CallLog to delete.
    */
@@ -1434,4 +1850,8 @@ export type CallLogDefaultArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the CallLog
    */
   omit?: Prisma.CallLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallLogInclude<ExtArgs> | null
 }
